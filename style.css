@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+* {
+	box-sizing: border-box;
+}
+body, html {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	width: 100vw;
+	background: #121212;
+	font-family: 'Montserrat', sans-serif;
+	color: #fff;
+	overflow-x: hidden;
+	position: relative;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.animated-bg span {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    opacity: 0.35;
+    background: radial-gradient(circle at 60% 40%, #64ffda 80%, #38bfae 100%);
+    box-shadow: 0 0 40px 10px #64ffda55, 0 0 80px 20px #38bfae33;
+    animation: float 12s linear infinite;
+    filter: blur(0.5px) brightness(1.2);
+    mix-blend-mode: screen;
+    transition: opacity 0.5s;
+}
+
+.animated-bg span:nth-child(1) {
+    width: 220px; height: 220px;
+    left: 8vw; top: 12vh;
+    animation-delay: 0s;
+}
+.animated-bg span:nth-child(2) {
+    width: 150px; height: 150px;
+    left: 65vw; top: 8vh;
+    animation-delay: 2s;
+}
+.animated-bg span:nth-child(3) {
+    width: 110px; height: 110px;
+    left: 48vw; top: 68vh;
+    animation-delay: 4s;
+}
+.animated-bg span:nth-child(4) {
+    width: 180px; height: 180px;
+    left: 78vw; top: 58vh;
+    animation-delay: 6s;
+}
+.animated-bg span:nth-child(5) {
+    width: 130px; height: 130px;
+    left: 22vw; top: 78vh;
+    animation-delay: 8s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.18;
+    }
+    50% {
+        transform: translateY(-40px) scale(1.1);
+        opacity: 0.28;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.18;
+    }
+}
+
+.presentation {
+	min-height: 100vh;
+	width: 100vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+	position: relative;
+	padding: 0;
+}
+
+.cover {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 70vh;
+	width: 100vw;
+	text-align: center;
+}
+
+.cover h1 {
+	font-size: 3.2rem;
+	margin-bottom: 0.5em;
+	color: #64ffda;
+}
+.cover h2 {
+	font-size: 2rem;
+	margin-bottom: 1.5em;
+	color: #fff;
+}
+.cover .info p {
+	margin: 0.3em 0;
+	font-size: 1.1rem;
+}
+
+.slide {
+	max-width: 900px;
+	width: 95vw;
+	background: rgba(0,0,0,0.8);
+	padding: 40px 30px;
+	border-radius: 16px;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+	margin: 0 auto;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.7s cubic-bezier(.4,2,.6,1);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+.slide.active {
+	opacity: 1;
+	pointer-events: auto;
+	z-index: 2;
+}
+
+h2 {
+	margin-top: 0;
+	color: #64ffda;
+	font-weight: 700;
+	font-size: 2.2rem;
+}
+p, ul {
+	font-size: 1.25rem;
+	line-height: 1.6;
+	margin-top: 20px;
+}
+ul {
+	padding-left: 20px;
+	text-align: left;
+}
+li {
+	margin-bottom: 12px;
+}
+
+.nav-btn {
+	position: fixed;
+	top: 50%;
+	transform: translateY(-50%);
+	background: #64ffda;
+	border: none;
+	padding: 15px 22px;
+	font-size: 1.5rem;
+	cursor: pointer;
+	border-radius: 50%;
+	box-shadow: 0 4px 10px rgba(100,255,218,0.6);
+	color: #000;
+	transition: background-color 0.3s ease;
+	user-select: none;
+	z-index: 10;
+}
+.nav-btn:hover {
+	background-color: #38bfae;
+	color: #fff;
+}
+#prevBtn {
+	left: 20px;
+}
+#nextBtn {
+	right: 20px;
+}
+.progress-bar {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	height: 6px;
+	background: linear-gradient(90deg, #64ffda, #38bfae);
+	border-radius: 0 0 8px 8px;
+	transition: width 0.4s cubic-bezier(.4,2,.6,1);
+	width: 0;
+	z-index: 5;
+}
+footer {
+	position: fixed;
+	bottom: 10px;
+	width: 100vw;
+	text-align: center;
+	color: #888;
+	font-size: 0.9rem;
+	font-style: italic;
+	user-select: none;
+	z-index: 100;
+}
+@media (max-width: 600px) {
+	.slide, .cover {
+		padding: 10px 2vw;
+		font-size: 1rem;
+		min-width: 0;
+		width: 98vw;
+		box-sizing: border-box;
+	}
+	.cover h1 {
+		font-size: 1.5rem;
+	}
+	.cover h2 {
+		font-size: 1rem;
+	}
+	.slide {
+		padding: 20px 2vw;
+	}
+}
+
